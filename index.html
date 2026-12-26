@@ -173,6 +173,32 @@
         grid-template-columns: 1fr;
       }
     }
+    
+.search-section {
+  text-align: center;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.search-section h2 {
+  color: #6e5941;
+  margin-bottom: 20px;
+}
+
+.search-section input {
+  width: 80%;
+  max-width: 500px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-section input:focus {
+  border-color: #8b7355;
+}
+
   </style>
 </head>
 
@@ -204,27 +230,33 @@
 
   <section class="properties" id="properties">
 
+<div class="search-section">
+  <h2>Find Your Property</h2>
+
+  <input
+    type="text"
+    id="propertySearch"
+    placeholder="Search by property name or location..."
+    onkeyup="searchProperties()">
+</div>
+
     <div class="section-title">
       <h2>Featured Properties</h2>
       <p>Discover our selected properties</p>
     </div>
 
-    <div class="property-grid">
+   
+<div class="property-grid">
 
-      <div class="property-card">
-        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800" alt="Modern house">
+  <div class="property-card">
+    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800" alt="Modern house">
 
-        
     <div class="property-info">
       <h3>Modern Family House</h3>
 
-      <p class="property-location">
-        Bangkok, Thailand
-      </p>
+      <p class="property-location">Bangkok, Thailand</p>
 
-      <p class="property-price">
-        ฿8,500,000
-      </p>
+      <p class="property-price">฿8,500,000</p>
 
       <p>
         Beautiful modern design with
@@ -235,6 +267,52 @@
         More Details
       </a>
     </div>
+  </div>
+
+  <div class="property-card">
+    <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800" alt="Luxury interior">
+
+    <div class="property-info">
+      <h3>Luxury Residence</h3>
+
+      <p class="property-location">Phuket, Thailand</p>
+
+      <p class="property-price">฿12,900,000</p>
+
+      <p>
+        Elegant interiors with a
+        peaceful atmosphere.
+      </p>
+
+      <a href="property2.html" class="details-btn">
+        More Details
+      </a>
+    </div>
+  </div>
+
+  <div class="property-card">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" alt="Contemporary home">
+
+    <div class="property-info">
+      <h3>Contemporary Home</h3>
+
+      <p class="property-location">Chiang Mai, Thailand</p>
+
+      <p class="property-price">฿6,500,000</p>
+
+      <p>
+        Modern architecture designed
+        for everyday living.
+      </p>
+
+      <a href="property3.html" class="details-btn">
+        More Details
+      </a>
+    </div>
+  </div>
+
+</div>
+
 
       <div class="property-card">
         <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800" alt="Luxury interior">
@@ -294,6 +372,25 @@
   <footer>
     <p>© 2026 My Property. All Rights Reserved.</p>
   </footer>
+
+<script>
+  function searchProperties() {
+    const input = document.getElementById("propertySearch");
+    const searchText = input.value.toLowerCase();
+
+    const properties = document.querySelectorAll(".property-card");
+
+    properties.forEach(function(property) {
+      const propertyText = property.textContent.toLowerCase();
+
+      if (propertyText.includes(searchText)) {
+        property.style.display = "";
+      } else {
+        property.style.display = "none";
+      }
+    });
+  }
+</script>
 
 </body>
 </html>
