@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | My Property</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f5f0;
+      color: #333;
+    }
+
+    nav {
+      background: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav a {
+      margin: 0 15px;
+      color: #333;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 25px;
+    }
+
+    h1 {
+      color: #8b7355;
+      text-align: center;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    textarea {
+      height: 130px;
+    }
+
+    button {
+      background: #8b7355;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #e9e3d9;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="container">
+    <h1>Contact Us</h1>
+
+    <p>Have a question? Feel free to contact us.</p>
+
+    <form action="https://formsubmit.co/YOUR_EMAIL" method="POST">
+
+      <input type="text"
+        name="name"
+        placeholder="Your Name"
+        required>
+
+      <input type="email"
+        name="email"
+        placeholder="Your Email"
+        required>
+
+      <textarea
+        name="message"
+        placeholder="Your Message"
+        required></textarea>
+
+      <button type="submit">Send Message</button>
+
+    </form>
+  </div>
+
+  <footer>
+    © 2026 My Property
+  </footer>
+
+</body>
+</html>
