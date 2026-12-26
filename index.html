@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>My Property | Gallery</title>
+  <title>My Property | Welcome</title>
 
   <style>
     * {
@@ -39,102 +39,107 @@
     nav a {
       text-decoration: none;
       color: #555;
-      margin-left: 15px;
+      margin-left: 20px;
+      font-size: 14px;
     }
 
     /* Hero */
     .hero {
-      padding: 50px 8%;
+      padding: 100px 20px;
       text-align: center;
+      background: #eee8df;
     }
 
     .hero h1 {
+      font-size: 42px;
       color: #76513c;
-      font-size: 38px;
-      margin-bottom: 10px;
+      margin-bottom: 15px;
     }
 
     .hero p {
-      color: #777;
+      color: #666;
       margin-bottom: 25px;
     }
 
-    .hero img {
-      width: 100%;
-      max-height: 420px;
-      object-fit: cover;
-      border-radius: 18px;
+    .button {
+      display: inline-block;
+      background: #76513c;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
     }
 
-    /* Gallery */
-    .gallery {
-      padding: 50px 8%;
+    /* Content */
+    .content {
+      padding: 70px 8%;
       text-align: center;
     }
 
-    .gallery h2 {
+    .content h2 {
+      color: #76513c;
+      margin-bottom: 15px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 35px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px #00000008;
+    }
+
+    .card h3 {
       color: #76513c;
       margin-bottom: 10px;
     }
 
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 30px;
+    /* Contact */
+    .contact {
+      background: #eee8df;
+      text-align: center;
+      padding: 60px 20px;
     }
 
-    .gallery-card {
-      background: white;
-      border-radius: 15px;
-      overflow: hidden;
-      text-align: left;
-    }
-
-    .gallery-card img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .gallery-card div {
-      padding: 15px;
-    }
-
-    .gallery-card h3 {
-      color: #76513c;
-    }
-
-    /* Footer */
     footer {
       text-align: center;
+      padding: 20px;
       background: #76513c;
       color: white;
-      padding: 25px;
+      font-size: 13px;
     }
 
-    /* Responsive */
-    @media (max-width: 650px) {
+    /* Mobile responsive */
+    @media (max-width: 600px) {
       nav {
         padding: 15px;
       }
 
       nav a {
+        margin-left: 8px;
         font-size: 12px;
-        margin-left: 7px;
+      }
+
+      .hero {
+        padding: 70px 15px;
       }
 
       .hero h1 {
-        font-size: 28px;
+        font-size: 30px;
       }
 
-      .gallery-grid {
+      .cards {
         grid-template-columns: 1fr;
       }
 
-      .hero, .gallery {
-        padding: 35px 20px;
+      .content {
+        padding: 50px 20px;
       }
     }
   </style>
@@ -147,68 +152,62 @@
 
     <div>
       <a href="#home">Home</a>
-      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </div>
   </nav>
 
-  <!-- Hero Section -->
   <section class="hero" id="home">
-
     <h1>Welcome to Myproperty</h1>
 
     <p>
-      Explore beautiful places and inspiration.
+      Discover something new.
+      Create your own experience.
     </p>
 
-    <img
-      src="my-photo.jpg"
-      alt="Beautiful modern interior">
-
+    <a href="#about" class="button">
+      Explore More
+    </a>
   </section>
 
-  <!-- Gallery Section -->
-  <section class="gallery" id="gallery">
+  <section class="content" id="about">
 
-    <h2>Our Gallery</h2>
+    <h2>About Us</h2>
 
-    <p>Discover our collection.</p>
+    <p>
+      Welcome to my personal website.
+      This is where ideas become reality.
+    </p>
 
-    <div class="gallery-grid">
+    <div class="cards">
 
-      <div class="gallery-card">
-        <img
-          src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
-          alt="Modern house">
-
-        <div>
-          <h3>Modern Living</h3>
-          <p>Beautiful modern design.</p>
-        </div>
+      <div class="card">
+        <h3>Our Story</h3>
+        <p>Learn more about who we are.</p>
       </div>
 
-      <div class="gallery-card">
-        <img
-          src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800"
-          alt="Interior design">
-
-        <div>
-          <h3>Interior Design</h3>
-          <p>Simple and elegant spaces.</p>
-        </div>
+      <div class="card">
+        <h3>Our Services</h3>
+        <p>Discover what we can offer.</p>
       </div>
 
-      <div class="gallery-card">
-        <img
-          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
-          alt="Beautiful house">
-
-        <div>
-          <h3>Beautiful Home</h3>
-          <p>Find your inspiration.</p>
-        </div>
+      <div class="card">
+        <h3>Our Projects</h3>
+        <p>Explore our latest projects.</p>
       </div>
 
     </div>
+  </section>
+
+  <section class="contact" id="contact">
+
+    <h2>Contact Us</h2>
+
+    <p>Thank you for visiting our website.</p>
+
+    <a href="mailto:sirirat5300@icloud.com" class="button">
+      Get in Touch
+    </a>
 
   </section>
 
