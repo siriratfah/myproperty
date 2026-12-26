@@ -238,6 +238,12 @@
     id="propertySearch"
     placeholder="Search by property name or location..."
     onkeyup="searchProperties()">
+    <button
+  type="button"
+  onclick="clearSearch()"
+  style="margin-top:15px; padding:12px 24px; background:#8b7355; color:white; border:none; border-radius:5px; cursor:pointer;">
+  Clear Search
+</button>
 </div>
 
     <div class="section-title" id="sectionTitle">
@@ -353,6 +359,11 @@
       sectionTitle.style.display = "";
       propertyGrid.style.display = "grid";
     }
+  }
+
+  function clearSearch() {
+    document.getElementById("propertySearch").value = "";
+    searchProperties();
   }
 </script>
 
