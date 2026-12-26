@@ -288,6 +288,20 @@
     <option value="Chiang Mai">Chiang Mai</option>
 
   </select>
+  <div style="margin-top:20px;">
+  <label for="statusFilter">Filter by Status: </label>
+
+  <select id="statusFilter"
+    onchange="filterByStatus()"
+    style="padding:10px; border:1px solid #ddd; border-radius:5px;">
+
+    <option value="">All Status</option>
+    <option value="Available">Available</option>
+    <option value="Sold">Sold</option>
+    <option value="Reserved">Reserved</option>
+
+  </select>
+</div>
 </div>
 </div>
 </div>
@@ -392,6 +406,9 @@
 
     const location = document
       .getElementById("locationFilter").value;
+      
+      const status = document
+  .getElementById("statusFilter").value;
 
     const sortValue = document
       .getElementById("priceSort").value;
@@ -415,7 +432,13 @@
       const matchLocation =
         location === "" || propertyLocation.includes(location);
 
-      if (matchSearch && matchLocation) {
+const propertyStatus = property
+  .querySelector(".property-status").textContent.trim();
+
+const matchStatus =
+  status === "" || propertyStatus === status;
+  
+      if (matchSearch && matchLocation && matchStatus) {
         property.style.display = "";
         found++;
       } else {
@@ -458,11 +481,15 @@
   function filterByLocation() {
     updateProperties();
   }
+  function filterByStatus() {
+  updateProperties();
+}
 
   function clearSearch() {
     document.getElementById("propertySearch").value = "";
     document.getElementById("locationFilter").value = "";
     document.getElementById("priceSort").value = "";
+    document.getElementById("statusFilter").value = "";
 
     updateProperties();
   }
