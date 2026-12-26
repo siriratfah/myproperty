@@ -312,7 +312,9 @@
   </div>
 
 </div>
-
+<p id="noResults" style="display:none; text-align:center; margin-top:30px; color:#777;">
+  No properties found. Try another search.
+</p>
   </section>
 
   <footer>
@@ -325,16 +327,26 @@
     const searchText = input.value.toLowerCase();
 
     const properties = document.querySelectorAll(".property-card");
+    const noResults = document.getElementById("noResults");
+
+    let found = 0;
 
     properties.forEach(function(property) {
       const propertyText = property.textContent.toLowerCase();
 
       if (propertyText.includes(searchText)) {
         property.style.display = "";
+        found++;
       } else {
         property.style.display = "none";
       }
     });
+
+    if (found === 0) {
+      noResults.style.display = "block";
+    } else {
+      noResults.style.display = "none";
+    }
   }
 </script>
 
