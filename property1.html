@@ -53,6 +53,41 @@
       border-radius: 10px;
     }
 
+.gallery-title {
+  margin-top: 35px;
+  margin-bottom: 20px;
+  color: #6e5941;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.02);
+}
+
+@media (max-width: 768px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery img {
+    height: 230px;
+  }
+}
+    
     .property-title {
       margin-top: 30px;
     }
@@ -158,6 +193,32 @@
       class="main-image"
       src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400"
       alt="Modern Family House">
+    
+<h2 class="gallery-title">Property Gallery</h2>
+
+<div class="gallery">
+
+  <img
+  src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800"
+  alt="Living Room"
+  onclick="window.open(this.src, '_blank')">
+
+  <img
+    src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800"
+    alt="Interior Design">
+    onclick="window.open(this.src, '_blank')">
+
+  <img
+    src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+    alt="House Exterior">
+    onclick="window.open(this.src, '_blank')">
+  
+  <img
+    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
+    alt="Modern Living Space">
+    onclick="window.open(this.src, '_blank')">
+  
+</div>
 
     <div class="property-title">
 
