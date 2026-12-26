@@ -253,6 +253,20 @@
     <option value="low">Price: Low to High</option>
     <option value="high">Price: High to Low</option>
   </select>
+  <div style="margin-top:20px;">
+  <label for="locationFilter">Filter by Location: </label>
+
+  <select id="locationFilter"
+    onchange="filterByLocation()"
+    style="padding:10px; border:1px solid #ddd; border-radius:5px;">
+
+    <option value="">All Locations</option>
+    <option value="Bangkok">Bangkok</option>
+    <option value="Phuket">Phuket</option>
+    <option value="Chiang Mai">Chiang Mai</option>
+
+  </select>
+</div>
 </div>
 </div>
 
@@ -410,6 +424,36 @@
   });
 
   searchProperties();
+}
+function filterByLocation() {
+  const location = document.getElementById("locationFilter").value;
+  const properties = document.querySelectorAll(".property-card");
+  const noResults = document.getElementById("noResults");
+  const sectionTitle = document.getElementById("sectionTitle");
+  const propertyGrid = document.querySelector(".property-grid");
+
+  let found = 0;
+
+  properties.forEach(function(property) {
+    const propertyLocation = property.querySelector(".property-location").textContent;
+
+    if (location === "" || propertyLocation.includes(location)) {
+      property.style.display = "";
+      found++;
+    } else {
+      property.style.display = "none";
+    }
+  });
+
+  if (found === 0) {
+    noResults.style.display = "block";
+    sectionTitle.style.display = "none";
+    propertyGrid.style.display = "none";
+  } else {
+    noResults.style.display = "none";
+    sectionTitle.style.display = "";
+    propertyGrid.style.display = "grid";
+  }
 }
 </script>
 
