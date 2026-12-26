@@ -1,24 +1,23 @@
 
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>My Property | Welcome</title>
+  <title>My Property | Find Your Dream Home</title>
 
   <style>
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
     }
 
     body {
       font-family: Arial, sans-serif;
-      background: #faf9f6;
       color: #333;
-      line-height: 1.7;
+      background: #faf9f6;
     }
 
     /* Navigation */
@@ -26,120 +25,133 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 20px 8%;
+      padding: 22px 8%;
       background: white;
     }
 
     .logo {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: bold;
-      color: #76513c;
+      color: #8b7355;
     }
 
     nav a {
       text-decoration: none;
-      color: #555;
-      margin-left: 20px;
+      color: #333;
+      margin-left: 22px;
       font-size: 14px;
     }
 
     /* Hero */
     .hero {
-      padding: 100px 20px;
+      min-height: 520px;
+      background:
+        linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)),
+        url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600")
+        center/cover no-repeat;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      background: #eee8df;
+      color: white;
+      padding: 30px;
     }
 
     .hero h1 {
-      font-size: 42px;
-      color: #76513c;
-      margin-bottom: 15px;
+      font-size: 48px;
+      margin-bottom: 18px;
     }
 
     .hero p {
-      color: #666;
+      font-size: 18px;
       margin-bottom: 25px;
     }
 
-    .button {
-      display: inline-block;
-      background: #76513c;
+    .hero button {
+      background: #b49a78;
       color: white;
-      padding: 12px 28px;
-      border-radius: 30px;
-      text-decoration: none;
+      border: none;
+      padding: 14px 30px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 4px;
     }
 
-    /* Content */
-    .content {
+    /* Properties */
+    .properties {
       padding: 70px 8%;
+    }
+
+    .section-title {
       text-align: center;
+      margin-bottom: 40px;
     }
 
-    .content h2 {
-      color: #76513c;
-      margin-bottom: 15px;
+    .section-title h2 {
+      font-size: 32px;
+      margin-bottom: 12px;
+      color: #6e5941;
     }
 
-    .cards {
+    .property-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 35px;
+      gap: 25px;
     }
 
-    .card {
+    .property-card {
       background: white;
-      padding: 30px 20px;
-      border-radius: 15px;
-      box-shadow: 0 4px 15px #00000008;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 15px rgba(0,0,0,.06);
     }
 
-    .card h3 {
-      color: #76513c;
+    .property-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .property-info {
+      padding: 20px;
+    }
+
+    .property-info h3 {
       margin-bottom: 10px;
     }
 
-    /* Contact */
-    .contact {
-      background: #eee8df;
-      text-align: center;
-      padding: 60px 20px;
+    .property-info p {
+      color: #777;
+      font-size: 14px;
+      line-height: 1.6;
     }
 
+    /* Footer */
     footer {
-      text-align: center;
-      padding: 20px;
-      background: #76513c;
+      background: #38342f;
       color: white;
-      font-size: 13px;
+      text-align: center;
+      padding: 30px;
     }
 
-    /* Mobile responsive */
-    @media (max-width: 600px) {
+    /* Mobile */
+    @media (max-width: 768px) {
       nav {
-        padding: 15px;
+        flex-direction: column;
+        gap: 18px;
       }
 
       nav a {
-        margin-left: 8px;
-        font-size: 12px;
-      }
-
-      .hero {
-        padding: 70px 15px;
+        margin: 0 8px;
       }
 
       .hero h1 {
-        font-size: 30px;
+        font-size: 34px;
       }
 
-      .cards {
+      .property-grid {
         grid-template-columns: 1fr;
-      }
-
-      .content {
-        padding: 50px 20px;
       }
     }
   </style>
@@ -147,69 +159,71 @@
 
 <body>
 
- 
-<nav>
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="contact.html">Contact</a>
-</nav>
+  <nav>
+    <div class="logo">MY PROPERTY</div>
 
-  <section class="hero" id="home">
-    <h1>Welcome to Myproperty</h1>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
 
-    <p>
-      Discover something new.
-      Create your own experience.
-    </p>
+  <section class="hero">
+    <div>
+      <h1>Find Your Dream Home</h1>
 
-    <a href="#about" class="button">
-      Explore More
-    </a>
+      <p>
+        Discover a place where your story begins.
+      </p>
+
+      <button onclick="document.getElementById('properties').scrollIntoView({behavior:'smooth'})">
+        Explore Properties
+      </button>
+    </div>
   </section>
 
-  <section class="content" id="about">
+  <section class="properties" id="properties">
 
-    <h2>About Us</h2>
+    <div class="section-title">
+      <h2>Featured Properties</h2>
+      <p>Discover our selected properties</p>
+    </div>
 
-    <p>
-      Welcome to my personal website.
-      This is where ideas become reality.
-    </p>
+    <div class="property-grid">
 
-    <div class="cards">
+      <div class="property-card">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800" alt="Modern house">
 
-      <div class="card">
-        <h3>Our Story</h3>
-        <p>Learn more about who we are.</p>
+        <div class="property-info">
+          <h3>Modern Family House</h3>
+          <p>Beautiful modern design with comfortable living space.</p>
+        </div>
       </div>
 
-      <div class="card">
-        <h3>Our Services</h3>
-        <p>Discover what we can offer.</p>
+      <div class="property-card">
+        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800" alt="Luxury interior">
+
+        <div class="property-info">
+          <h3>Luxury Residence</h3>
+          <p>Elegant interiors with a peaceful atmosphere.</p>
+        </div>
       </div>
 
-      <div class="card">
-        <h3>Our Projects</h3>
-        <p>Explore our latest projects.</p>
+      <div class="property-card">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" alt="Contemporary home">
+
+        <div class="property-info">
+          <h3>Contemporary Home</h3>
+          <p>Modern architecture designed for everyday living.</p>
+        </div>
       </div>
 
     </div>
   </section>
 
-  <section class="contact" id="contact">
-
-    <h2>Contact Us</h2>
-
-    <p>Thank you for visiting our website.</p>
-
-    <a href="mailto:sirirat5300@icloud.com" class="button">
-      Get in Touch
-    </a>
-
-  </section>
-
   <footer>
-    © 2026 My Property. All Rights Reserved.
+    <p>© 2026 My Property. All Rights Reserved.</p>
   </footer>
 
 </body>
