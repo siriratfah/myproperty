@@ -244,6 +244,16 @@
   style="margin-top:15px; padding:12px 24px; background:#8b7355; color:white; border:none; border-radius:5px; cursor:pointer;">
   Clear Search
 </button>
+<div style="margin-top:20px;">
+  <label for="priceSort">Sort by Price: </label>
+
+  <select id="priceSort" onchange="sortProperties()"
+    style="padding:10px; border:1px solid #ddd; border-radius:5px;">
+    <option value="">Default</option>
+    <option value="low">Price: Low to High</option>
+    <option value="high">Price: High to Low</option>
+  </select>
+</div>
 </div>
 
     <div class="section-title" id="sectionTitle">
@@ -365,6 +375,42 @@
     document.getElementById("propertySearch").value = "";
     searchProperties();
   }
+  function sortProperties() {
+  const propertyGrid = document.querySelector(".property-grid");
+  const properties = Array.from(
+    document.querySelectorAll(".property-card")
+  );
+
+  const sortValue = document.getElementById("priceSort").value;
+
+  properties.sort(function(a, b) {
+    const priceA = Number(
+      a.querySelector(".property-price").textContent
+        .replace(/[^\d]/g, "")
+    );
+
+    const priceB = Number(
+      b.querySelector(".property-price").textContent
+        .replace(/[^\d]/g, "")
+    );
+
+    if (sortValue === "low") {
+      return priceA - priceB;
+    }
+
+    if (sortValue === "high") {
+      return priceB - priceA;
+    }
+
+    return 0;
+  });
+
+  properties.forEach(function(property) {
+    propertyGrid.appendChild(property);
+  });
+
+  searchProperties();
+}
 </script>
 
 </body>
