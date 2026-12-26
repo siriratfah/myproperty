@@ -136,6 +136,42 @@
         font-size: 27px;
       }
     }
+    
+.gallery-title {
+  margin-top: 35px;
+  margin-bottom: 20px;
+  color: #6e5941;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.02);
+}
+
+@media (max-width: 768px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery img {
+    height: 230px;
+  }
+}
+
   </style>
 </head>
 
@@ -157,6 +193,30 @@
       class="main-image"
       src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1400"
       alt="Luxury Residence">
+
+    
+<h2 class="gallery-title">Property Gallery</h2>
+
+<div class="gallery">
+
+  <img
+    src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800"
+    alt="Luxury Living Room">
+
+  <img
+    src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800"
+    alt="Luxury Interior">
+
+  <img
+    src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+    alt="Luxury House Exterior">
+
+  <img
+    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
+    alt="Luxury Living Space">
+
+</div>
+
 
     <div class="property-title">
       <h1>Luxury Residence</h1>
@@ -205,6 +265,37 @@
   <footer>
     <p>© 2026 My Property. All Rights Reserved.</p>
   </footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">
+    &times;
+  </button>
+
+  <img id="lightbox-image" src="" alt="Expanded property image">
+</div>
+
+<script>
+  const galleryImages = document.querySelectorAll(".gallery img");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImage = document.getElementById("lightbox-image");
+
+  galleryImages.forEach(function(image) {
+    image.onclick = function() {
+      lightboxImage.src = image.src;
+      lightbox.style.display = "flex";
+    };
+  });
+
+  function closeLightbox() {
+    lightbox.style.display = "none";
+  }
+
+  lightbox.onclick = function(event) {
+    if (event.target === lightbox) {
+      closeLightbox();
+    }
+  };
+</script>
 
 </body>
 </html>
