@@ -537,7 +537,34 @@ const matchStatus =
     noResults.style.display = found === 0 ? "block" : "none";
     sectionTitle.style.display = found === 0 ? "none" : "";
     propertyGrid.style.display = found === 0 ? "none" : "grid";
+    updatePropertyCounter();
   }
+  function updatePropertyCounter() {
+  const properties = document.querySelectorAll(".property-card");
+
+  let available = 0;
+  let sold = 0;
+  let reserved = 0;
+
+  properties.forEach(function(property) {
+    const status = property
+      .querySelector(".property-status")
+      .textContent.trim();
+
+    if (status === "Available") {
+      available++;
+    } else if (status === "Sold") {
+      sold++;
+    } else if (status === "Reserved") {
+      reserved++;
+    }
+  });
+
+  document.getElementById("availableCount").textContent = available;
+  document.getElementById("soldCount").textContent = sold;
+  document.getElementById("reservedCount").textContent = reserved;
+  document.getElementById("totalCount").textContent = properties.length;
+}
 
   function searchProperties() {
     updateProperties();
