@@ -352,21 +352,37 @@
   </footer>
 
 <script>
-  function searchProperties() {
-    const input = document.getElementById("propertySearch");
-    const searchText = input.value.toLowerCase();
+  function updateProperties() {
+    const searchText = document
+      .getElementById("propertySearch")
+      .value.toLowerCase();
 
-    const properties = document.querySelectorAll(".property-card");
+    const location = document
+      .getElementById("locationFilter").value;
+
+    const sortValue = document
+      .getElementById("priceSort").value;
+
+    const propertyGrid = document.querySelector(".property-grid");
+    const properties = Array.from(
+      document.querySelectorAll(".property-card")
+    );
+
     const noResults = document.getElementById("noResults");
     const sectionTitle = document.getElementById("sectionTitle");
-    const propertyGrid = document.querySelector(".property-grid");
 
     let found = 0;
 
     properties.forEach(function(property) {
       const propertyText = property.textContent.toLowerCase();
+      const propertyLocation = property
+        .querySelector(".property-location").textContent;
 
-      if (propertyText.includes(searchText)) {
+      const matchSearch = propertyText.includes(searchText);
+      const matchLocation =
+        location === "" || propertyLocation.includes(location);
+
+      if (matchSearch && matchLocation) {
         property.style.display = "";
         found++;
       } else {
@@ -374,87 +390,49 @@
       }
     });
 
-    if (found === 0) {
-      noResults.style.display = "block";
-      sectionTitle.style.display = "none";
-      propertyGrid.style.display = "none";
-    } else {
-      noResults.style.display = "none";
-      sectionTitle.style.display = "";
-      propertyGrid.style.display = "grid";
-    }
+    properties.sort(function(a, b) {
+      const priceA = Number(
+        a.querySelector(".property-price").textContent.replace(/[^\d]/g, "")
+      );
+
+      const priceB = Number(
+        b.querySelector(".property-price").textContent.replace(/[^\d]/g, "")
+      );
+
+      if (sortValue === "low") return priceA - priceB;
+      if (sortValue === "high") return priceB - priceA;
+
+      return 0;
+    });
+
+    properties.forEach(function(property) {
+      propertyGrid.appendChild(property);
+    });
+
+    noResults.style.display = found === 0 ? "block" : "none";
+    sectionTitle.style.display = found === 0 ? "none" : "";
+    propertyGrid.style.display = found === 0 ? "none" : "grid";
+  }
+
+  function searchProperties() {
+    updateProperties();
+  }
+
+  function sortProperties() {
+    updateProperties();
+  }
+
+  function filterByLocation() {
+    updateProperties();
   }
 
   function clearSearch() {
     document.getElementById("propertySearch").value = "";
-    searchProperties();
+    document.getElementById("locationFilter").value = "";
+    document.getElementById("priceSort").value = "";
+
+    updateProperties();
   }
-  function sortProperties() {
-  const propertyGrid = document.querySelector(".property-grid");
-  const properties = Array.from(
-    document.querySelectorAll(".property-card")
-  );
-
-  const sortValue = document.getElementById("priceSort").value;
-
-  properties.sort(function(a, b) {
-    const priceA = Number(
-      a.querySelector(".property-price").textContent
-        .replace(/[^\d]/g, "")
-    );
-
-    const priceB = Number(
-      b.querySelector(".property-price").textContent
-        .replace(/[^\d]/g, "")
-    );
-
-    if (sortValue === "low") {
-      return priceA - priceB;
-    }
-
-    if (sortValue === "high") {
-      return priceB - priceA;
-    }
-
-    return 0;
-  });
-
-  properties.forEach(function(property) {
-    propertyGrid.appendChild(property);
-  });
-
-  searchProperties();
-}
-function filterByLocation() {
-  const location = document.getElementById("locationFilter").value;
-  const properties = document.querySelectorAll(".property-card");
-  const noResults = document.getElementById("noResults");
-  const sectionTitle = document.getElementById("sectionTitle");
-  const propertyGrid = document.querySelector(".property-grid");
-
-  let found = 0;
-
-  properties.forEach(function(property) {
-    const propertyLocation = property.querySelector(".property-location").textContent;
-
-    if (location === "" || propertyLocation.includes(location)) {
-      property.style.display = "";
-      found++;
-    } else {
-      property.style.display = "none";
-    }
-  });
-
-  if (found === 0) {
-    noResults.style.display = "block";
-    sectionTitle.style.display = "none";
-    propertyGrid.style.display = "none";
-  } else {
-    noResults.style.display = "none";
-    sectionTitle.style.display = "";
-    propertyGrid.style.display = "grid";
-  }
-}
 </script>
 
 </body>
