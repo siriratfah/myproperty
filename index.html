@@ -240,7 +240,7 @@
     onkeyup="searchProperties()">
 </div>
 
-    <div class="section-title">
+    <div class="section-title" id="sectionTitle">
       <h2>Featured Properties</h2>
       <p>Discover our selected properties</p>
     </div>
@@ -328,6 +328,8 @@
 
     const properties = document.querySelectorAll(".property-card");
     const noResults = document.getElementById("noResults");
+    const sectionTitle = document.getElementById("sectionTitle");
+    const propertyGrid = document.querySelector(".property-grid");
 
     let found = 0;
 
@@ -344,8 +346,12 @@
 
     if (found === 0) {
       noResults.style.display = "block";
+      sectionTitle.style.display = "none";
+      propertyGrid.style.display = "none";
     } else {
       noResults.style.display = "none";
+      sectionTitle.style.display = "";
+      propertyGrid.style.display = "grid";
     }
   }
 </script>
