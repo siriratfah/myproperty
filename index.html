@@ -78,15 +78,44 @@ nav a {
       padding: 30px;
     }
 
-    .hero h1 {
-      font-size: 48px;
-      margin-bottom: 18px;
-    }
+.hero h1 {
+  font-size: 48px;
+  margin-bottom: 18px;
+}
 
-    .hero p {
-      font-size: 18px;
-      margin-bottom: 25px;
-    }
+.hero p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .hero p {
+    font-size: 17px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .hero {
+    min-height: 400px;
+    padding: 20px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+    margin-bottom: 14px;
+  }
+
+  .hero p {
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+}
 
     .hero button {
       background: #b49a78;
