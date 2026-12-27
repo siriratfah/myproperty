@@ -602,13 +602,54 @@ const matchStatus =
 }
 function toggleFavorite(button, propertyName) {
 
-  button.classList.toggle("active");
+  let favorites = JSON.parse(
+    localStorage.getItem("favorites")
+  ) || [];
 
-  if (button.classList.contains("active")) {
-    button.innerHTML = "♥ Added to Favorites";
-  } else {
+  if (favorites.includes(propertyName)) {
+
+    favorites = favorites.filter(function(name) {
+      return name !== propertyName;
+    });
+
+    button.classList.remove("active");
     button.innerHTML = "♡ Add to Favorites";
+
+  } else {
+
+    favorites.push(propertyName);
+
+    button.classList.add("active");
+    button.innerHTML = "♥ Added to Favorites";
+
   }
+
+  localStorage.setItem(
+    "favorites",
+    JSON.stringify(favorites)
+  );
+
+}
+function loadFavorites() {
+
+  const favorites = JSON.parse(
+    localStorage.getItem("favorites")
+  ) || [];
+
+  document.querySelectorAll(".favorite-btn").forEach(function(button) {
+
+    const propertyName = button
+      .getAttribute("onclick")
+      .split("'")[1];
+
+    if (favorites.includes(propertyName)) {
+
+      button.classList.add("active");
+      button.innerHTML = "♥ Added to Favorites";
+
+    }
+
+  });
 
 }
   function searchProperties() {
@@ -634,6 +675,7 @@ function toggleFavorite(button, propertyName) {
 
     updateProperties();
   }
+  loadFavorites();
 </script>
 
 </body>
