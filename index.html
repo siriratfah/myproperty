@@ -260,7 +260,28 @@
 .search-section input:focus {
   border-color: #8b7355;
 }
+.favorite-btn {
+  background: white;
+  color: #8b7355;
+  border: 1px solid #8b7355;
+  padding: 9px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+  margin-bottom: 12px;
+  transition: 0.3s;
+}
 
+.favorite-btn:hover {
+  background: #8b7355;
+  color: white;
+}
+
+.favorite-btn.active {
+  background: #f8e1e1;
+  color: #b33a3a;
+  border-color: #b33a3a;
+}
   </style>
 </head>
 
@@ -391,7 +412,11 @@
   <span class="property-status available">
     Available
   </span>
-
+<button
+  class="favorite-btn"
+  onclick="toggleFavorite(this, 'Modern Family House')">
+  ♡ Add to Favorites
+</button>
   <h3>Modern Family House</h3>
 
       <p class="property-location">Bangkok, Thailand</p>
@@ -416,6 +441,11 @@
       <span class="property-status sold">
   Sold
 </span>
+<button
+  class="favorite-btn"
+  onclick="toggleFavorite(this, 'Luxury Residence')">
+  ♡ Add to Favorites
+</button>
       <h3>Luxury Residence</h3>
 
       <p class="property-location">Phuket, Thailand</p>
@@ -440,6 +470,11 @@
       <span class="property-status reserved">
   Reserved
 </span>
+<button
+  class="favorite-btn"
+  onclick="toggleFavorite(this, 'Contemporary Home')">
+  ♡ Add to Favorites
+</button>
       <h3>Contemporary Home</h3>
 
       <p class="property-location">Chiang Mai, Thailand</p>
@@ -565,7 +600,17 @@ const matchStatus =
   document.getElementById("reservedCount").textContent = reserved;
   document.getElementById("totalCount").textContent = properties.length;
 }
+function toggleFavorite(button, propertyName) {
 
+  button.classList.toggle("active");
+
+  if (button.classList.contains("active")) {
+    button.innerHTML = "♥ Added to Favorites";
+  } else {
+    button.innerHTML = "♡ Add to Favorites";
+  }
+
+}
   function searchProperties() {
     updateProperties();
   }
