@@ -46,13 +46,6 @@
       padding: 20px;
     }
 
-    .main-image {
-      width: 100%;
-      height: 450px;
-      object-fit: cover;
-      border-radius: 10px;
-    }
-
 /* Property Gallery */
 .gallery {
   display: flex;
@@ -213,10 +206,6 @@
         margin: 0 7px;
       }
 
-      .main-image {
-        height: 260px;
-      }
-
       .features {
         flex-wrap: wrap;
         gap: 20px;
@@ -277,11 +266,6 @@
 </nav>
 
   <div class="container">
-
-    <img
-      class="main-image"
-      src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400"
-      alt="Modern Family House">
     
 
 <h2 class="gallery-title">Property Gallery</h2>
@@ -403,32 +387,30 @@
 </div>
 
 <script>
-  const galleryImages = document.querySelectorAll(".gallery img");
   const lightbox = document.getElementById("lightbox");
-  const lightboxImage = document.getElementById("lightbox-image");
+const lightboxImage = document.getElementById("lightbox-image");
 
-  galleryImages.forEach(function(image) {
-    image.onclick = function() {
-      lightboxImage.src = image.src;
-      lightbox.style.display = "flex";
-    };
-  });
-
-  function closeLightbox() {
-    lightbox.style.display = "none";
-  }
-
-  lightbox.onclick = function(event) {
-    if (event.target === lightbox) {
-      closeLightbox();
-    }
-  };
-  function changeMainImage(thumbnail) {
+function changeMainImage(thumbnail) {
   const mainImage = document.getElementById("mainPropertyImage");
 
   mainImage.src = thumbnail.src;
   mainImage.alt = thumbnail.alt;
 }
+
+function openLightbox(imageSrc) {
+  lightboxImage.src = imageSrc;
+  lightbox.style.display = "flex";
+}
+
+function closeLightbox() {
+  lightbox.style.display = "none";
+}
+
+lightbox.onclick = function(event) {
+  if (event.target === lightbox) {
+    closeLightbox();
+  }
+};
 </script>
 
 </body>
