@@ -811,6 +811,11 @@ nav a {
 <!-- Compare Properties Section -->
 <section class="compare-section">
   <h2>Compare Properties</h2>
+  <button
+  class="clear-compare-btn"
+  onclick="clearCompare()">
+  Clear All
+</button>
 
   <div id="compareList" class="compare-list">
     <p>Select properties to compare.</p>
@@ -1091,7 +1096,12 @@ function renderCompareList() {
     container.appendChild(card);
   });
 }
+function clearCompare() {
+  compareList = [];
 
+  updateCompareButtons();
+  renderCompareList();
+}
 </script>
 
 </body>
