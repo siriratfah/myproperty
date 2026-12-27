@@ -60,7 +60,48 @@
   border-radius: 10px;
   cursor: pointer;
 }
+/* Gallery Navigation */
+.main-image {
+  position: relative;
+  width: 100%;
+}
 
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #6e5941;
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.gallery-arrow:hover {
+  background: #8b7355;
+  color: white;
+}
+
+.gallery-arrow.prev {
+  left: 15px;
+}
+
+.gallery-arrow.next {
+  right: 15px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .gallery-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+}
 .thumbnail-gallery {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -272,13 +313,21 @@
 
 <div class="gallery">
 
-  <div class="main-image">
-    <img
-      id="mainPropertyImage"
-      src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200"
-      alt="Living Room"
-      onclick="openLightbox(this.src)">
-  </div>
+<div class="main-image">
+
+  <img
+    id="mainPropertyImage"
+    src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200"
+    alt="Living Room"
+    onclick="openLightbox(this.src)">
+
+  <button class="gallery-arrow prev"
+    onclick="previousImage()">❮</button>
+
+  <button class="gallery-arrow next"
+    onclick="nextImage()">❯</button>
+
+</div>
 
   <div class="thumbnail-gallery">
 
@@ -390,11 +439,40 @@
   const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightbox-image");
 
+const thumbnails = document.querySelectorAll(".thumbnail-gallery img");
+
+let currentImageIndex = 0;
+
 function changeMainImage(thumbnail) {
   const mainImage = document.getElementById("mainPropertyImage");
 
+  currentImageIndex = Array.from(thumbnails).indexOf(thumbnail);
+
   mainImage.src = thumbnail.src;
   mainImage.alt = thumbnail.alt;
+}
+
+function showImage(index) {
+  const mainImage = document.getElementById("mainPropertyImage");
+
+  if (index < 0) {
+    currentImageIndex = thumbnails.length - 1;
+  } else if (index >= thumbnails.length) {
+    currentImageIndex = 0;
+  } else {
+    currentImageIndex = index;
+  }
+
+  mainImage.src = thumbnails[currentImageIndex].src;
+  mainImage.alt = thumbnails[currentImageIndex].alt;
+}
+
+function previousImage() {
+  showImage(currentImageIndex - 1);
+}
+
+function nextImage() {
+  showImage(currentImageIndex + 1);
 }
 
 function openLightbox(imageSrc) {
