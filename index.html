@@ -211,6 +211,21 @@ nav a {
   gap: 20px;
 }
 
+/* Tablet */
+@media (max-width: 900px) {
+  .overview-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .overview-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
 .overview-card {
   background: white;
   padding: 25px 15px;
