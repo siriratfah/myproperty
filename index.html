@@ -436,6 +436,32 @@ nav a {
     text-align: center;
   }
 }
+/* Clear Search Button */
+.clear-search-btn {
+  margin-top: 15px;
+  padding: 12px 24px;
+  background: #8b7355;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.clear-search-btn:hover {
+  background: #6e5941;
+}
+
+/* Mobile Clear Search */
+@media (max-width: 600px) {
+  .clear-search-btn {
+    width: 100%;
+    max-width: 320px;
+    min-height: 44px;
+    font-size: 15px;
+  }
+}
   </style>
 </head>
 
@@ -505,10 +531,10 @@ nav a {
     id="propertySearch"
     placeholder="Search by property name or location..."
     onkeyup="searchProperties()">
-    <button
+  <button
   type="button"
   onclick="clearSearch()"
-  style="margin-top:15px; padding:12px 24px; background:#8b7355; color:white; border:none; border-radius:5px; cursor:pointer;">
+  class="clear-search-btn">
   Clear Search
 </button>
 <div style="margin-top:20px;">
