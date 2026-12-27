@@ -19,28 +19,48 @@
       color: #333;
       background: #faf9f6;
     }
+/* Navigation */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  background: white;
+  flex-wrap: wrap;
+  gap: 15px;
+}
 
-    /* Navigation */
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 22px 8%;
-      background: white;
-    }
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #8b7355;
+}
 
-    .logo {
-      font-size: 24px;
-      font-weight: bold;
-      color: #8b7355;
-    }
+nav a {
+  text-decoration: none;
+  color: #333;
+  margin-left: 22px;
+  font-size: 14px;
+  display: inline-block;
+}
 
-    nav a {
-      text-decoration: none;
-      color: #333;
-      margin-left: 22px;
-      font-size: 14px;
-    }
+/* Mobile Navigation */
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+    padding: 18px 5%;
+    gap: 15px;
+  }
+
+  nav a {
+    margin: 0 7px;
+    font-size: 13px;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+}
 
     /* Hero */
     .hero {
