@@ -134,18 +134,35 @@ nav a {
   }
 }
 
-    .property-card {
-      background: white;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 3px 15px rgba(0,0,0,.06);
-    }
+  .property-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 15px rgba(0,0,0,.06);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
 
-    .property-card img {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-    }
+.property-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+
+.property-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+/* Mobile Property Cards */
+@media (max-width: 600px) {
+  .property-card {
+    border-radius: 12px;
+  }
+
+  .property-card img {
+    height: 200px;
+  }
+}
 
     .property-info {
       padding: 20px;
