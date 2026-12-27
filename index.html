@@ -894,6 +894,46 @@ function loadFavorites() {
     updateProperties();
   }
   loadFavorites();
+  // Compare Properties
+let compareList = [];
+
+function toggleCompare(propertyName) {
+
+  if (compareList.includes(propertyName)) {
+
+    compareList = compareList.filter(function(name) {
+      return name !== propertyName;
+    });
+
+  } else {
+
+    if (compareList.length >= 3) {
+      alert("You can compare up to 3 properties only.");
+      return;
+    }
+
+    compareList.push(propertyName);
+  }
+
+  updateCompareButtons();
+}
+function updateCompareButtons() {
+  document.querySelectorAll(".compare-btn").forEach(function(button) {
+
+    const propertyName = button
+      .getAttribute("onclick")
+      .split("'")[1];
+
+    if (compareList.includes(propertyName)) {
+      button.innerHTML = "✓ Added";
+      button.classList.add("active");
+    } else {
+      button.innerHTML = "+ Compare";
+      button.classList.remove("active");
+    }
+
+  });
+}
 </script>
 
 </body>
