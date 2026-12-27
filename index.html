@@ -487,6 +487,45 @@ nav a {
     padding: 10px 20px;
   }
 }
+/* Compare Section */
+.compare-section {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 30px 20px;
+  background: #faf9f6;
+  border-radius: 10px;
+}
+
+.compare-section h2 {
+  color: #6e5941;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.compare-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.compare-list p {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #777;
+  padding: 25px;
+}
+
+/* Mobile Compare Section */
+@media (max-width: 600px) {
+  .compare-section {
+    margin: 30px 15px;
+    padding: 20px 12px;
+  }
+
+  .compare-list {
+    grid-template-columns: 1fr;
+  }
+}
   </style>
 </head>
 
@@ -719,7 +758,14 @@ nav a {
   <footer>
     <p>© 2026 My Property. All Rights Reserved.</p>
   </footer>
+<!-- Compare Properties Section -->
+<section class="compare-section">
+  <h2>Compare Properties</h2>
 
+  <div id="compareList" class="compare-list">
+    <p>Select properties to compare.</p>
+  </div>
+</section>
 <script>
   function updateProperties() {
     const searchText = document
