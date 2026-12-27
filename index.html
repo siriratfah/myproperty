@@ -462,6 +462,31 @@ nav a {
     font-size: 15px;
   }
 }
+/* Compare Button */
+.compare-btn {
+  background: white;
+  color: #8b7355;
+  border: 1px solid #8b7355;
+  padding: 10px 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+  margin: 8px 0 12px;
+  transition: 0.3s;
+}
+
+.compare-btn:hover {
+  background: #8b7355;
+  color: white;
+}
+
+/* Mobile Compare Button */
+@media (max-width: 600px) {
+  .compare-btn {
+    min-height: 44px;
+    padding: 10px 20px;
+  }
+}
   </style>
 </head>
 
@@ -599,7 +624,11 @@ nav a {
   ♡ Add to Favorites
 </button>
   <h3>Modern Family House</h3>
-
+<button
+  class="compare-btn"
+  onclick="toggleCompare('Modern Family House')">
+  + Compare
+</button>
       <p class="property-location">Bangkok, Thailand</p>
 
       <p class="property-price">฿8,500,000</p>
@@ -628,7 +657,11 @@ nav a {
   ♡ Add to Favorites
 </button>
       <h3>Luxury Residence</h3>
-
+<button
+  class="compare-btn"
+  onclick="toggleCompare('Luxury Residence')">
+  + Compare
+</button>
       <p class="property-location">Phuket, Thailand</p>
 
       <p class="property-price">฿12,900,000</p>
@@ -657,7 +690,11 @@ nav a {
   ♡ Add to Favorites
 </button>
       <h3>Contemporary Home</h3>
-
+<button
+  class="compare-btn"
+  onclick="toggleCompare('Contemporary Home')">
+  + Compare
+</button>
       <p class="property-location">Chiang Mai, Thailand</p>
 
       <p class="property-price">฿6,500,000</p>
