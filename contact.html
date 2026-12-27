@@ -109,6 +109,20 @@
   <footer>
     © 2026 My Property
   </footer>
+<script>
+  const params = new URLSearchParams(window.location.search);
 
+  const property = params.get("property");
+
+  if (property) {
+    const messageBox = document.querySelector("textarea");
+
+    if (messageBox) {
+      messageBox.value =
+        "I'm interested in " + property +
+        ". Please contact me with more information.";
+    }
+  }
+</script>
 </body>
 </html>
