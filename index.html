@@ -354,6 +354,8 @@ nav a {
   text-align: center;
   margin: 40px auto;
   padding: 20px;
+  width: 100%;
+  max-width: 900px;
 }
 
 .search-section h2 {
@@ -373,6 +375,24 @@ nav a {
 
 .search-section input:focus {
   border-color: #8b7355;
+}
+
+/* Mobile Search */
+@media (max-width: 600px) {
+  .search-section {
+    margin: 25px auto;
+    padding: 15px;
+  }
+
+  .search-section h2 {
+    font-size: 22px;
+  }
+
+  .search-section input {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+  }
 }
 .favorite-btn {
   background: white;
