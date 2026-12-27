@@ -526,6 +526,32 @@ nav a {
     grid-template-columns: 1fr;
   }
 }
+/* Compare Cards */
+.compare-card {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+  border: 1px solid #eee;
+}
+
+.compare-card h3 {
+  color: #6e5941;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.compare-card h4 {
+  color: #9b7952;
+  font-size: 20px;
+  margin: 15px 0;
+}
+
+.compare-card p {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
   </style>
 </head>
 
@@ -962,7 +988,9 @@ function toggleCompare(propertyName) {
   }
 
   updateCompareButtons();
+  renderCompareList();
 }
+
 function updateCompareButtons() {
   document.querySelectorAll(".compare-btn").forEach(function(button) {
 
@@ -980,6 +1008,62 @@ function updateCompareButtons() {
 
   });
 }
+
+function renderCompareList() {
+  const container = document.getElementById("compareList");
+
+  const propertyData = {
+    "Modern Family House": {
+      location: "Bangkok, Thailand",
+      price: "฿8,500,000",
+      bedrooms: 3,
+      bathrooms: 2,
+      area: "180 sqm"
+    },
+    "Luxury Residence": {
+      location: "Phuket, Thailand",
+      price: "฿12,900,000",
+      bedrooms: 4,
+      bathrooms: 3,
+      area: "250 sqm"
+    },
+    "Contemporary Home": {
+      location: "Chiang Mai, Thailand",
+      price: "฿6,500,000",
+      bedrooms: 3,
+      bathrooms: 2,
+      area: "160 sqm"
+    }
+  };
+
+  if (compareList.length === 0) {
+    container.innerHTML = "<p>Select properties to compare.</p>";
+    return;
+  }
+
+  container.innerHTML = "";
+
+  compareList.forEach(function(name) {
+    const property = propertyData[name];
+
+    if (!property) return;
+
+    const card = document.createElement("div");
+    card.className = "compare-card";
+
+    card.innerHTML = `
+      <h3>${name}</h3>
+      <p>${property.location}</p>
+      <h4>${property.price}</h4>
+      <p>Bedrooms: ${property.bedrooms}</p>
+      <p>Bathrooms: ${property.bathrooms}</p>
+      <p>Area: ${property.area}</p>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
 </script>
 
 </body>
