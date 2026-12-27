@@ -56,6 +56,84 @@
         gap: 15px;
       }
     }
+    .favorite-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.favorite-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.favorite-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.favorite-info {
+  padding: 20px;
+}
+
+.favorite-info h3 {
+  color: #6e5941;
+  margin-bottom: 10px;
+}
+
+.favorite-price {
+  color: #9b7952;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.favorite-location {
+  color: #777;
+  font-size: 14px;
+}
+
+.favorite-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.favorite-actions a,
+.remove-btn {
+  padding: 10px 15px;
+  border-radius: 5px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.details-link {
+  background: #8b7355;
+  color: white;
+}
+
+.remove-btn {
+  background: #f8e1e1;
+  color: #b33a3a;
+}
+
+.empty-message {
+  text-align: center;
+  color: #777;
+  margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+  .favorite-list {
+    grid-template-columns: 1fr;
+  }
+}
   </style>
 </head>
 
@@ -72,12 +150,16 @@
   </nav>
 
   <div class="container">
+  <h1>My Favorites ♥</h1>
+  <p>Welcome to your favorite properties collection.</p>
 
-    <h1>My Favorites ♥</h1>
+  <div id="favoritesList" class="favorite-list"></div>
 
-    <p>Welcome to your favorite properties collection.</p>
-
-  </div>
+  <p id="emptyFavorites" class="empty-message" style="display:none;">
+    You haven't added any favorite properties yet.
+    <a href="index.html">Explore Properties</a>
+  </p>
+</div>
 
 </body>
 </html>
