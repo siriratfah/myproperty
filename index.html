@@ -416,6 +416,26 @@ nav a {
   color: #b33a3a;
   border-color: #b33a3a;
 }
+/* Mobile Search Filters */
+@media (max-width: 600px) {
+  #priceSort,
+  #locationFilter,
+  #statusFilter {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 10px auto;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  label[for="locationFilter"],
+  label[for="statusFilter"] {
+    display: block;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+}
   </style>
 </head>
 
