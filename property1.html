@@ -163,14 +163,22 @@
 
 /* Mobile */
 @media (max-width: 600px) {
+
   .main-image img {
     height: 250px;
   }
 
+  .thumbnail-gallery {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
   .thumbnail-gallery img {
-    height: 90px;
+    height: 85px;
+    border-radius: 8px;
     background: #f1eee9;
   }
+
 }
     
     .property-title {
