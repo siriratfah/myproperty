@@ -518,6 +518,21 @@ lightbox.onclick = function(event) {
     closeLightbox();
   }
 };
+  document.addEventListener("keydown", function(event) {
+
+  if (event.key === "ArrowRight") {
+    nextImage();
+  }
+
+  if (event.key === "ArrowLeft") {
+    previousImage();
+  }
+
+  if (event.key === "Escape") {
+    closeLightbox();
+  }
+
+});
 </script>
 
 </body>
