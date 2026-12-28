@@ -305,7 +305,31 @@
   background: none;
   border: none;
 }
+/* Slideshow Controls */
+.slideshow-controls {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+}
 
+.slideshow-controls button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #6e5941;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.slideshow-controls button:hover {
+  background: #8b7355;
+  color: white;
+}
   </style>
 </head>
 
@@ -341,10 +365,22 @@
     onclick="previousImage()">❮</button>
 
   <button class="gallery-arrow next"
-    onclick="nextImage()">❯<div class="image-counter" id="imageCounter">
-  1 / 4
-</div></button>
+  onclick="nextImage()">❯</button>
 
+<div class="image-counter" id="imageCounter">
+  1 / 4
+</div>
+<div class="slideshow-controls">
+
+  <button id="playSlideshow" onclick="playSlideshow()">
+    ▶ Play
+  </button>
+
+  <button id="pauseSlideshow" onclick="pauseSlideshow()">
+    ⏸ Pause
+  </button>
+
+</div>
 </div>
 
   <div class="thumbnail-gallery">
@@ -556,6 +592,28 @@ lightbox.onclick = function(event) {
   }
 
 });
+  // Auto Slideshow
+let slideshowInterval = null;
+
+function playSlideshow() {
+
+  if (slideshowInterval !== null) {
+    return;
+  }
+
+  slideshowInterval = setInterval(function() {
+    nextImage();
+  }, 3000);
+
+}
+
+function pauseSlideshow() {
+
+  clearInterval(slideshowInterval);
+
+  slideshowInterval = null;
+
+}
 </script>
 
 </body>
