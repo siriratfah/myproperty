@@ -377,6 +377,23 @@
     right: 10px;
   }
 }
+    /* Image Fade In Effect */
+.main-image img,
+.thumbnail-gallery img,
+.lightbox img {
+  opacity: 0;
+  animation: imageFadeIn 0.6s ease forwards;
+}
+
+@keyframes imageFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
   </style>
 </head>
 
@@ -573,6 +590,12 @@ function showImage(index) {
   } else {
     mainImage.src = thumbnails[currentImageIndex - 1].src;
     mainImage.alt = thumbnails[currentImageIndex - 1].alt;
+    // Restart Image Fade Animation
+mainImage.style.animation = "none";
+
+void mainImage.offsetWidth;
+
+mainImage.style.animation = "imageFadeIn 0.6s ease forwards";
   }
 // Update Fullscreen Image
 if (lightbox.style.display === "flex") {
@@ -627,7 +650,12 @@ function openLightbox(imageSrc) {
 
 function updateLightboxImage() {
   const mainImage = document.getElementById("mainPropertyImage");
+
+  lightboxImage.style.animation = "none";
+  void lightboxImage.offsetWidth;
+
   lightboxImage.src = mainImage.src;
+  lightboxImage.style.animation = "imageFadeIn 0.6s ease forwards";
 }
 
 function closeLightbox() {
