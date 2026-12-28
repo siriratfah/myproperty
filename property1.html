@@ -116,7 +116,11 @@
   cursor: pointer;
   transition: 0.3s;
 }
-
+.thumbnail-gallery img.active {
+  border: 3px solid #8b7355;
+  opacity: 1;
+  transform: scale(0.97);
+}
 .thumbnail-gallery img:hover {
   opacity: 0.75;
   transform: scale(1.02);
@@ -444,12 +448,8 @@ const thumbnails = document.querySelectorAll(".thumbnail-gallery img");
 let currentImageIndex = 0;
 
 function changeMainImage(thumbnail) {
-  const mainImage = document.getElementById("mainPropertyImage");
-
   currentImageIndex = Array.from(thumbnails).indexOf(thumbnail);
-
-  mainImage.src = thumbnail.src;
-  mainImage.alt = thumbnail.alt;
+  showImage(currentImageIndex);
 }
 
 function showImage(index) {
@@ -465,6 +465,13 @@ function showImage(index) {
 
   mainImage.src = thumbnails[currentImageIndex].src;
   mainImage.alt = thumbnails[currentImageIndex].alt;
+
+  thumbnails.forEach(function(thumbnail, i) {
+    thumbnail.classList.toggle(
+      "active",
+      i === currentImageIndex
+    );
+  });
 }
 
 function previousImage() {
