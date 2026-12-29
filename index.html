@@ -698,6 +698,43 @@ nav a {
 .reveal.active {
   opacity: 1;
   transform: translateY(0);
+}.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #8b7355;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+@media (max-width: 768px) {
+  nav {
+    position: relative;
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    width: 100%;
+    padding: 20px 0;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
 }
   </style>
 </head>
@@ -713,7 +750,13 @@ nav a {
 <nav>
   <div class="logo">MY PROPERTY</div>
 
-  <div>
+  <button class="menu-toggle"
+          id="menuToggle"
+          aria-label="Open navigation menu">
+    ☰
+  </button>
+
+  <div class="nav-links" id="navLinks">
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
     <a href="favorites.html">My Favorites ♥</a>
@@ -1286,6 +1329,20 @@ function revealOnScroll() {
 
 window.addEventListener("scroll", revealOnScroll);
 window.addEventListener("load", revealOnScroll);
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+  navLinks.classList.toggle("active");
+
+  if (navLinks.classList.contains("active")) {
+    menuToggle.setAttribute("aria-label", "Close navigation menu");
+    menuToggle.textContent = "✕";
+  } else {
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
+    menuToggle.textContent = "☰";
+  }
+});
 </script>
 </body>
 </html>
