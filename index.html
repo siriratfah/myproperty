@@ -689,6 +689,16 @@ nav a {
     transform: rotate(360deg);
   }
 }
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
   </style>
 </head>
 
@@ -818,7 +828,7 @@ nav a {
    
 <div class="property-grid">
 
-  <div class="property-card">
+<div class="property-card reveal">
  <img
   src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
   alt="Modern house"
@@ -856,7 +866,7 @@ nav a {
     </div>
   </div>
 
-  <div class="property-card">
+ <div class="property-card reveal">
   <img
   src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800"
   alt="Luxury interior"
@@ -893,7 +903,7 @@ nav a {
     </div>
   </div>
 
-  <div class="property-card">
+<div class="property-card reveal">
 <img
   src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
   alt="Contemporary home"
@@ -1261,6 +1271,21 @@ function clearCompare() {
     pageLoader.classList.add("hidden");
   }
 });
+const revealElements = document.querySelectorAll(".reveal");
+
+function revealOnScroll() {
+  revealElements.forEach(function(element) {
+    const windowHeight = window.innerHeight;
+    const elementTop = element.getBoundingClientRect().top;
+
+    if (elementTop < windowHeight - 100) {
+      element.classList.add("active");
+    }
+  });
+}
+
+window.addEventListener("scroll", revealOnScroll);
+window.addEventListener("load", revealOnScroll);
 </script>
 </body>
 </html>
