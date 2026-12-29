@@ -621,6 +621,27 @@ nav a {
     max-width: 320px;
   }
 }
+#backToTop {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 48px;
+  height: 48px;
+  background: #8b7355;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+  display: none;
+  z-index: 1000;
+  transition: 0.3s;
+}
+
+#backToTop:hover {
+  background: #6e5941;
+  transform: translateY(-4px);
+}
   </style>
 </head>
 
@@ -1160,6 +1181,26 @@ function clearCompare() {
   renderCompareList();
 }
 </script>
+<button id="backToTop" title="Back to Top">
+  ↑
+</button>
+<script>
+  const backToTop = document.getElementById("backToTop");
 
+  window.addEventListener("scroll", function() {
+    if (window.scrollY > 300) {
+      backToTop.style.display = "block";
+    } else {
+      backToTop.style.display = "none";
+    }
+  });
+
+  backToTop.addEventListener("click", function() {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+</script>
 </body>
 </html>
