@@ -1324,6 +1324,16 @@ navLinks.querySelectorAll("a").forEach(function(link) {
     menuToggle.setAttribute("aria-label", "Open navigation menu");
   });
 });
+document.addEventListener("click", function(event) {
+  if (
+    !navLinks.contains(event.target) &&
+    !menuToggle.contains(event.target)
+  ) {
+    navLinks.classList.remove("active");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
+  }
+});
 </script>
 </body>
 </html>
