@@ -677,8 +677,14 @@ mainGallery.addEventListener("touchend", function(event) {
 function openLightbox(imageSrc) {
   lightboxImage.src = imageSrc;
   lightbox.style.display = "flex";
-}
 
+  lightbox.style.opacity = "0";
+
+  setTimeout(function() {
+    lightbox.style.transition = "opacity 0.3s ease";
+    lightbox.style.opacity = "1";
+  }, 10);
+}
 function updateLightboxImage() {
   const mainImage = document.getElementById("mainPropertyImage");
 
@@ -690,7 +696,11 @@ function updateLightboxImage() {
 }
 
 function closeLightbox() {
-  lightbox.style.display = "none";
+  lightbox.style.opacity = "0";
+
+  setTimeout(function() {
+    lightbox.style.display = "none";
+  }, 300);
 }
 
 lightbox.onclick = function(event) {
