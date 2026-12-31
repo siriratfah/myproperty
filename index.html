@@ -525,51 +525,97 @@ nav a {
     grid-template-columns: 1fr;
   }
 }
-/* Compare Cards */
+/* Premium Compare Cards */
+
 .compare-card {
-  background: white;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e9e1d7;
+  box-shadow: 0 5px 20px rgba(80, 60, 40, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  padding: 0;
+}
+
+.compare-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 28px rgba(80, 60, 40, 0.14);
+}
+
+.compare-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.compare-card-content {
   padding: 22px;
-  border-radius: 10px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-  border: 1px solid #eee;
 }
 
 .compare-card h3 {
   color: #6e5941;
-  font-size: 18px;
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.compare-card .compare-location {
+  color: #8b7355;
+  font-size: 14px;
   margin-bottom: 12px;
 }
 
-.compare-card h4 {
+.compare-card .compare-price {
   color: #9b7952;
-  font-size: 20px;
+  font-size: 23px;
   margin: 15px 0;
 }
 
-.compare-card p {
-  color: #666;
+.compare-details {
+  background: #faf8f4;
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 15px;
+}
+
+.compare-details p {
+  color: #665b50;
   font-size: 14px;
   margin-bottom: 10px;
 }
-/* Compare Remove Button */
+
+.compare-details p:last-child {
+  margin-bottom: 0;
+}
+
+/* Remove Button */
+
 .compare-remove-btn {
   background: #f8e1e1;
-  color: #b33a3a;
+  color: #a74343;
   border: none;
-  padding: 10px 18px;
-  border-radius: 5px;
+  padding: 11px 18px;
+  border-radius: 7px;
   cursor: pointer;
   font-size: 13px;
-  margin-top: 15px;
+  margin-top: 18px;
   transition: 0.3s;
 }
 
 .compare-remove-btn:hover {
-  background: #b33a3a;
+  background: #a74343;
   color: white;
 }
 
 @media (max-width: 600px) {
+  .compare-image {
+    height: 170px;
+  }
+
+  .compare-card-content {
+    padding: 16px;
+  }
+
   .compare-remove-btn {
     min-height: 44px;
     width: 100%;
@@ -1230,28 +1276,33 @@ function renderCompareList() {
   const container = document.getElementById("compareList");
 
   const propertyData = {
-    "Modern Family House": {
-      location: "Bangkok, Thailand",
-      price: "฿8,500,000",
-      bedrooms: 3,
-      bathrooms: 2,
-      area: "180 sqm"
-    },
-    "Luxury Residence": {
-      location: "Phuket, Thailand",
-      price: "฿12,900,000",
-      bedrooms: 4,
-      bathrooms: 3,
-      area: "250 sqm"
-    },
-    "Contemporary Home": {
-      location: "Chiang Mai, Thailand",
-      price: "฿6,500,000",
-      bedrooms: 3,
-      bathrooms: 2,
-      area: "160 sqm"
-    }
-  };
+  "Modern Family House": {
+    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800",
+    location: "Bangkok, Thailand",
+    price: "฿8,500,000",
+    bedrooms: 3,
+    bathrooms: 2,
+    area: "180 sqm"
+  },
+
+  "Luxury Residence": {
+    image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800",
+    location: "Phuket, Thailand",
+    price: "฿12,900,000",
+    bedrooms: 4,
+    bathrooms: 3,
+    area: "250 sqm"
+  },
+
+  "Contemporary Home": {
+    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800",
+    location: "Chiang Mai, Thailand",
+    price: "฿6,500,000",
+    bedrooms: 3,
+    bathrooms: 2,
+    area: "160 sqm"
+  }
+};
 
   if (compareList.length === 0) {
     container.innerHTML = "<p>Select properties to compare.</p>";
@@ -1269,17 +1320,36 @@ function renderCompareList() {
     card.className = "compare-card";
 
     card.innerHTML = `
-      <h3>${name}</h3>
-      <p>${property.location}</p>
-      <h4>${property.price}</h4>
-      <p>Bedrooms: ${property.bedrooms}</p>
-      <p>Bathrooms: ${property.bathrooms}</p>
-      <p>Area: ${property.area}</p>
-      <button onclick="toggleCompare('${name}')"
-  class="compare-remove-btn">
-  Remove
-</button>
-    `;
+  <img
+    src="${property.image}"
+    alt="${name}"
+    class="compare-image"
+  >
+
+  <div class="compare-card-content">
+    <h3>${name}</h3>
+
+    <p class="compare-location">
+      📍 ${property.location}
+    </p>
+
+    <h4 class="compare-price">
+      ${property.price}
+    </h4>
+
+    <div class="compare-details">
+      <p>🛏 Bedrooms: ${property.bedrooms}</p>
+      <p>🛁 Bathrooms: ${property.bathrooms}</p>
+      <p>📐 Area: ${property.area}</p>
+    </div>
+
+    <button
+      onclick="toggleCompare('${name}')"
+      class="compare-remove-btn">
+      Remove
+    </button>
+  </div>
+`;
 
     container.appendChild(card);
   });
