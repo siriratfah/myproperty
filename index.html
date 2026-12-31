@@ -1177,9 +1177,11 @@ function loadFavorites() {
 
     updateProperties();
   }
-  loadFavorites();
+  
   // Compare Properties
-let compareList = [];
+let compareList = JSON.parse(
+  localStorage.getItem("compareList")
+) || [];
 
 function toggleCompare(propertyName) {
 
@@ -1198,7 +1200,10 @@ function toggleCompare(propertyName) {
 
     compareList.push(propertyName);
   }
-
+  localStorage.setItem(
+    "compareList",
+    JSON.stringify(compareList)
+  );
   updateCompareButtons();
   renderCompareList();
 }
@@ -1282,9 +1287,14 @@ function renderCompareList() {
 function clearCompare() {
   compareList = [];
 
+  localStorage.removeItem("compareList");
+
   updateCompareButtons();
   renderCompareList();
 }
+loadFavorites();
+  updateCompareButtons();
+renderCompareList();
 </script>
 <button id="backToTop" title="Back to Top">
   ↑
