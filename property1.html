@@ -67,7 +67,11 @@
   object-fit: cover;
   border-radius: 10px;
   cursor: pointer;
-  transition: transform 0.5s ease;
+  transition: transform 0.5s ease, opacity 0.3s ease;
+}
+
+.main-image img.fade-out {
+  opacity: 0;
 }
 
 .main-image img:hover {
@@ -608,32 +612,35 @@ function showImage(index) {
     currentImageIndex = index;
   }
 
-  if (currentImageIndex === 0) {
-    mainImage.src = "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200";
-    mainImage.alt = "Living Room";
-  } else {
-    mainImage.src = thumbnails[currentImageIndex - 1].src;
-    mainImage.alt = thumbnails[currentImageIndex - 1].alt;
-    // Restart Image Fade Animation
-mainImage.style.animation = "none";
+  mainImage.classList.add("fade-out");
 
-void mainImage.offsetWidth;
+  setTimeout(function() {
 
-mainImage.style.animation = "imageFadeIn 0.6s ease forwards";
-  }
-// Update Fullscreen Image
-if (lightbox.style.display === "flex") {
-  lightboxImage.src = mainImage.src;
-}
-  thumbnails.forEach(function(thumbnail, i) {
-    thumbnail.classList.toggle(
-      "active",
-      i === currentImageIndex - 1
-    );
-  });
+    if (currentImageIndex === 0) {
+      mainImage.src = "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200";
+      mainImage.alt = "Living Room";
+    } else {
+      mainImage.src = thumbnails[currentImageIndex - 1].src;
+      mainImage.alt = thumbnails[currentImageIndex - 1].alt;
+    }
 
-  document.getElementById("imageCounter").textContent =
-    (currentImageIndex + 1) + " / " + (thumbnails.length + 1);
+    if (lightbox.style.display === "flex") {
+      lightboxImage.src = mainImage.src;
+    }
+
+    thumbnails.forEach(function(thumbnail, i) {
+      thumbnail.classList.toggle(
+        "active",
+        i === currentImageIndex - 1
+      );
+    });
+
+    document.getElementById("imageCounter").textContent =
+      (currentImageIndex + 1) + " / " + (thumbnails.length + 1);
+
+    mainImage.classList.remove("fade-out");
+
+  }, 300);
 }
 
 function previousImage() {
