@@ -1395,11 +1395,13 @@ function renderCompareList() {
       <p>📐 Area: ${property.area}</p>
     </div>
 
-    <button
-      onclick="toggleCompare('${name}')"
-      class="compare-remove-btn">
-      Remove
-      <a
+  <button
+  onclick="toggleCompare('${name}')"
+  class="compare-remove-btn">
+  Remove
+</button>
+
+<a
   href="${
     name === "Modern Family House" ? "property1.html" :
     name === "Luxury Residence" ? "property2.html" :
